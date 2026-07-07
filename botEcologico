@@ -1,0 +1,81 @@
+import discord
+from discord.ext import commands
+import os
+import random
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'We have logged in as {bot.user}')
+
+@bot.command()
+async def hello(ctx):
+    await ctx.send(f'Hola, soy un bot {bot.user}!')
+
+@bot.command()
+async def adios(ctx):
+    await ctx.send("¡Adiós! Que tengas un buen día.")
+
+@bot.command()
+async def separar(ctx):
+    await ctx.send(""" Perfecto — aquí tienes 13 estrategias cortas para adolescentes, listas para un bot de Discord:
+
+1. Aprende las reglas locales: qué va en reciclaje, orgánico y basura.
+2. Separa en 3 contenedores: orgánico, reciclable y resto.
+3. Enjuaga envases antes de reciclarlos.
+4. Aplasta latas, botellas y cajas para ahorrar espacio.
+5. Usa botellas y bolsas reutilizables.
+6. Evita plásticos de un solo uso (popotes, cubiertos, vasos).
+7. Dona o vende ropa y gadgets que ya no uses.
+8. Compostaje casero para restos de comida y jardín.
+9. Repara antes de tirar: arregla ropa, auriculares, muebles.
+10. Compra a granel y elige envases reciclables.
+11. Organiza retos con amigos: quién reduce más residuos.
+12. Etiqueta papeleras en casa para que todos sepan dónde tirar.
+13. Aprende a reciclar correctamente objetos especiales (pilas, electrónicos, bombillas) y llévalos a puntos de entrega.""")
+
+@bot.command()
+async def plastico(ctx):
+    await ctx.send("El plástico limpio va al contenedor de reciclables (plástico). Enjuágalo antes.")
+
+@bot.command()
+async def vidrio(ctx):
+    await ctx.send("El vidrio es reciclable: deposítalo en el contenedor de vidrio. Si está roto, envuélvelo para evitar cortes.")
+
+@bot.command()
+async def papel(ctx):
+    await ctx.send("El papel limpio y seco va al contenedor de papel y cartón. No lo mezcles con comida.")
+
+@bot.command()
+async def carton(ctx):
+    await ctx.send("El cartón aplastado va al contenedor de papel/cartón; quita cintas y restos de comida.")
+
+@bot.command()
+async def restos(ctx):
+    await ctx.send("La basura no reciclable va al contenedor de rechazo. Reduce y evita plásticos de un solo uso.")
+
+@bot.command()
+async def pilas(ctx):
+    await ctx.send("Las pilas no van a la basura común. Llévalas a un punto de reciclaje de pilas.")
+
+@bot.command()
+async def electronicos(ctx):
+    await ctx.send("Los aparatos electrónicos se entregan en puntos de recogida especiales (RAEE).")
+
+@bot.command()
+async def aceite(ctx):
+    await ctx.send("El aceite de cocina usado no se tira por el desagüe: guárdalo en un recipiente y llévalo al punto limpio.")
+
+@bot.command()
+async def ropa(ctx):
+    await ctx.send("La ropa en buen estado se dona; la rota puede reciclarse en contenedores de textil.")
+
+@bot.command()
+async def medicamentos(ctx):
+    await ctx.send("Los medicamentos caducados se llevan al punto de devolución en la farmacia (sistema SIGRE).")
+
+bot.run("TU_TOKEN")
